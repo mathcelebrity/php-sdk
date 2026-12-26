@@ -3,12 +3,15 @@
   "description": "Official MathCelebrity PHP SDK",
   "type": "library",
   "license": "MIT",
+  "homepage": "https://www.mathcelebrity.com/apidocs.php",
   "autoload": {
     "psr-4": {
       "MathCelebrity\\": "src/"
     }
   },
   "require": {
-    "php": ">=7.4"
+    "php": ">=7.4",
+    "ext-curl": "*",
+    "ext-json": "*"
   }
 }

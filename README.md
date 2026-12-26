@@ -1,15 +1,73 @@
 # MathCelebrity PHP SDK
 
+[API documentation](https://www.mathcelebrity.com/apidocs.php) · [API release notes](https://api.mathcelebrity.com/release-notes.php)
+
+Needs PHP 7.4 or newer with the cURL extension.
+
 ## Install
-`composer require mathcelebrity/sdk`
 
-## API Release Notes
-👉 [API Release Notes](https://api.mathcelebrity.com/release-notes.php)
+Download this repository and load one file:
 
----
-
-## Usage
 ```php
+require_once 'php-sdk/Mathcelebrity.php';
+```
 
-### `MathCelebrity.php`
-```php id="h8d2kp"
+With Composer, until a numbered release is on Packagist:
+
+```bash
+composer config repositories.mathcelebrity vcs https://github.com/mathcelebrity/php-sdk
+composer require mathcelebrity/sdk:dev-main
+```
+
+With Composer the classes are in the `MathCelebrity` namespace: `use MathCelebrity\MathCelebrityAPI;`
+
+## Use it with an API key
+
+```php
+$api = new MathCelebrityAPI("YOUR_API_KEY");
+$result = $api->solve("2x + 5 = 15");
+```
+
+| Permission | Methods |
+|---|---|
+| `math:solve` | `solve(problem)`, `solution(problem)`, `random()` |
+| `math:read` | `define(word)`, `subjects()`, `calculators()` |
+| `quiz:generate` | `quiz()`, `quizQuestions(calculatorId, count)` |
+| `puzzle:generate` | `sudoku()`, `anagram()` |
+| `catalog:read` | `products()` |
+
+An API key can use all of them. An app connected with OAuth can use the ones it was given permission for.
+
+## Connect a member with OAuth 2.0
+
+Use OAuth when your app works for other people. They sign in at MathCelebrity and agree, and your app never sees their password or an API key.
+[Register your app](https://www.mathcelebrity.com/developer-apps.php) first. It works for your own account at once, and for other people after MathCelebrity has reviewed it.
+
+```php
+$oauth = new MathCelebrityOAuth($clientId, $clientSecret, $redirectUri); // null as the secret for apps without a server
+
+// 1. Keep state and codeVerifier in the session, then send the person to the url
+$_SESSION['mc'] = $oauth->authorizationUrl(['math:solve', 'math:read']);
+header('Location: ' . $_SESSION['mc']['url']);
+
+// 2. On your return address
+$tokens = $oauth->exchange($_GET, $_SESSION['mc']['state'], $_SESSION['mc']['codeVerifier']);
+$api = new MathCelebrityAPI($tokens['access_token']);
+
+// 3. Later
+$newer = $oauth->refresh($tokens['refresh_token']);
+$oauth->revoke($newer['refresh_token']); // ends the connection
+```
+
+- An access token works for 10 minutes. You get a refresh token only if your app was registered to stay connected.
+- A refresh token works once. Save the new one before you use the new access token, and never refresh twice at the same time.
+- After `invalid_grant`, send the person through the connection again.
+- Never put a client secret or an API key in a browser, mobile or desktop app.
+
+A complete page is in [example-oauth.php](example-oauth.php).
+
+## Errors
+
+A refused call throws `MathCelebrityException`: `getCode()` is the HTTP status, and it has `$error`, `$body` and, after a 429, `$retryAfter` in seconds.
+
+Some older endpoints answer a missing or unreadable problem with HTTP 200 and an `error_code` in the reply, so check for that too.
