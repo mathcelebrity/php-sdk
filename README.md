@@ -30,13 +30,29 @@ $result = $api->solve("2x + 5 = 15");
 
 | Permission | Methods |
 |---|---|
-| `math:solve` | `solve(problem)`, `solution(problem)`, `random()` |
+| `math:solve` | `solve(problem)`, `solution(problem)`, `random($filters)` |
 | `math:read` | `define(word)`, `subjects()`, `calculators()` |
 | `quiz:generate` | `quiz()`, `quizQuestions(calculatorId, count)` |
 | `puzzle:generate` | `sudoku()`, `anagram()` |
 | `catalog:read` | `products()` |
 
 An API key can use all of them. An app connected with OAuth can use the ones it was given permission for.
+
+## Practice problems
+
+`random()` returns one practice problem with its standards, common mistakes and a link to the worked solution. All filters are optional.
+
+```php
+$practice = $api->random(['topic' => 'ratio', 'grade' => '6']);
+echo $practice['random_problem'], ' ', $practice['solution_url'];
+```
+
+- `topic`: one or a few simple words, such as `ratio`
+- `grade`: `K`, `1` to `12`, `high school` or `college`
+- `difficulty`: `beginner`, `intermediate` or `advanced`
+- `standard`: a Common Core, TEKS, BEST, CES or SOL code, or its start, such as `6.RP`
+
+When nothing fits, the reply has `error_code` 404 and an `error` message. A wrong value gives `error_code` 422.
 
 ## Connect a member with OAuth 2.0
 

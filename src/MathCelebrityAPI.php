@@ -23,7 +23,8 @@ class MathCelebrityAPI
 
     /** math:solve */
     public function solve($problem) { return $this->request('solve', ['problem' => $problem]); }
-    public function random() { return $this->request('random'); }
+    /** math:solve. One practice problem. All filters are optional: topic, grade, difficulty, standard. */
+    public function random(array $filters = []) { return $this->request('random', $filters); }
     /** math:solve. Plain-text answer and steps. */
     public function solution($problem) { return $this->request('v1/solutions', ['problem' => $problem]); }
     /** quiz:generate. One random quiz question. */

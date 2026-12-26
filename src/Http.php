@@ -5,7 +5,7 @@ namespace MathCelebrity;
 /** @internal */
 final class Http
 {
-    const VERSION = '1.1.0';
+    const VERSION = '1.2.0';
 
     public static function post(string $url, string $body, array $headers, int $timeout)
     {
