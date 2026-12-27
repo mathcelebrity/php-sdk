@@ -93,7 +93,7 @@ There are also SDKs for [JavaScript](https://github.com/mathcelebrity/js-sdk) an
 
 ## How to cite
 
-Use the details in [CITATION.cff](CITATION.cff), or "Cite this repository" in the About box on GitHub. There is no tagged release yet, so give the commit that you used.
+Use the details in [CITATION.cff](CITATION.cff), or "Cite this repository" in the About box on GitHub. Give the version that you used, such as v1.2.0.
 
 ## License
 
