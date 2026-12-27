@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use the MathCelebrity PHP SDK in your work, please cite this software."
+title: "MathCelebrity PHP SDK"
+type: software
+authors:
+  - name: "MathCelebrity"
+url: "https://www.mathcelebrity.com/apidocs.php"
+repository-code: "https://github.com/mathcelebrity/php-sdk"
+abstract: "PHP client for the hosted MathCelebrity API. It gives access to step-by-step solutions, practice problems, quizzes and OAuth 2.0 connections."
+keywords:
+  - mathematics
+  - math-api
+  - php
+  - educational-technology
