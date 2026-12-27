@@ -1,6 +1,7 @@
 {
   "name": "mathcelebrity/sdk",
-  "description": "Official MathCelebrity PHP SDK",
+  "description": "Official MathCelebrity PHP SDK: solve math problems with step-by-step solutions and generate quizzes",
+  "keywords": ["math", "math-solver", "math-api", "step-by-step", "algebra", "calculus", "statistics", "quiz-generator", "education", "edtech", "mathcelebrity"],
   "type": "library",
   "license": "MIT",
   "homepage": "https://www.mathcelebrity.com/apidocs.php",
