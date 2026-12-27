@@ -8,20 +8,17 @@ Needs PHP 7.4 or newer with the cURL extension.
 
 ## Install
 
-Download this repository and load one file:
+```bash
+composer require mathcelebrity/sdk
+```
+
+The classes are in the `MathCelebrity` namespace: `use MathCelebrity\MathCelebrityAPI;`
+
+Without Composer, download this repository and load one file. The classes then need no namespace:
 
 ```php
 require_once 'php-sdk/Mathcelebrity.php';
 ```
-
-With Composer, until a numbered release is on Packagist:
-
-```bash
-composer config repositories.mathcelebrity vcs https://github.com/mathcelebrity/php-sdk
-composer require mathcelebrity/sdk:dev-main
-```
-
-With Composer the classes are in the `MathCelebrity` namespace: `use MathCelebrity\MathCelebrityAPI;`
 
 ## Use it with an API key
 
